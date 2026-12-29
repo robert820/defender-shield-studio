@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://blog.dei3c.com/" target="_blank" rel="noopener noreferrer">
+<a href="https://blog.dei3c.com/2026/12/defender-shield-studio.html" target="_blank" rel="noopener noreferrer">
   <img src="https://github.com/user-attachments/assets/2830eb70-512c-4ddb-87ec-5213a6e465b1" alt="DEI 3C | DefenderShield Studio" width="300" />
 </a>
 
@@ -100,7 +100,7 @@ Only to check GitHub for new versions (automatic checks can be turned off in Set
 
 ## Support
 
-- DEI 3C blog: [blog.dei3c.com](https://blog.dei3c.com/)
+- DEI 3C blog: [blog.dei3c.com](https://blog.dei3c.com/2026/12/defender-shield-studio.html)
 - Downloads and release notes: [GitHub Releases](https://github.com/robert820/defender-shield-studio/releases/latest)
 - Bug reports and suggestions: [GitHub Issues](https://github.com/robert820/defender-shield-studio/issues)
 
