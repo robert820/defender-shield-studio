@@ -23,29 +23,31 @@
 </div>
 
 > [!NOTE]
-> This is closed-source freeware. See [LICENSE](../../LICENSE) for terms.
+> DefenderShield Studio is closed-source freeware. This repository holds only documentation, Releases and Issues, with no source code. See [LICENSE](../../LICENSE).
 
-<p align="center"><img src="../assets/ui-main.png" alt="DefenderShield Studio Main Window" width="640" /></p>
+<p align="center"><img src="../assets/ui-main.png" alt="DefenderShield Studio main window" width="640" /></p>
 
-## Key Features
+## Features
 
-- Atomic backup-first and read-back verification: Exports `.reg` and JSON snapshots before disabling Defender, clearing policy residues, or applying security profiles, then reads values back to verify true system state without leaving residual IT-restricted messages.
-- Quarantine rescue without re-deletion: Reads the latest `MpCmdRun.exe` list in UTF-8, enriches threat names via WMI `ThreatID`, and always adds the exclusion before restoring. Supports fallback folder rescue for `0x80508014`.
-- Elevated drag-and-drop and multi-AV detection: Supports `WM_DROPFILES` drag-and-drop from File Explorer even while elevated, and detects third-party antivirus products via `SecurityCenter2` GUID and bitmasks independent of OS language.
-- Overview and daily false-positive tuning: Displays real-time protection, behavior monitoring, tamper protection, and signature status with one-click presets, dynamic Smart App Control (SAC) build warnings, install source, PUA, scheduled scan, and driver blocklist controls.
-- Gaming optimization: HVCI toggle, per-game CFG mitigation override (never touches global kernel CFG), automatic game library folder scanning across 6 launchers, and background scan CPU throttling.
-- Advanced protection and event logs: Four preset levels, 19 searchable and filterable ASR rules, cloud and Controlled Folder Access (including BDMO), native `wevtapi` event log viewer with one-click Event ID 1123 allow, and profile snapshot diffing.
-- 7-point read-only diagnostics and CLI: Checks and repairs Detection History crashes (without touching Quarantine), policy restrictions, blank Security UI, core services, leftover AV entries, stuck signatures, and DISM/SFC system repair. Built-in CLI flags (`--status`, `--disable-defender`, `--enable-defender`, etc.) live in the same executable.
+- **Atomic backup-first and read-back verification**: Exports `.reg` and JSON snapshots before disabling Defender, clearing policy residues, or applying security profiles, then reads values back to verify true system state.
+- **Quarantine rescue without re-deletion**: Reads the latest `MpCmdRun.exe` list in UTF-8, enriches threat names via WMI `ThreatID`, and always adds the exclusion before restoring; supports fallback folder rescue for `0x80508014`.
+- **Elevated drag-and-drop and multi-AV detection**: Supports `WM_DROPFILES` drag-and-drop from File Explorer while elevated, and detects third-party antivirus products via `SecurityCenter2` GUID and bitmasks independent of OS language.
+- **Overview and false-positive tuning**: Shows real-time protection, behavior monitoring, tamper protection, and signature status with one-click presets, dynamic Smart App Control (SAC) build warnings, install source, PUA, scheduled scan, and driver blocklist controls.
+- **Gaming optimization**: HVCI toggle, per-game CFG override (never touches global kernel CFG), automatic game library folder scanning across 6 launchers, and background scan CPU throttling.
+- **Advanced protection and event logs**: Four preset levels, 19 searchable and filterable ASR rules, cloud and Controlled Folder Access (including BDMO), native `wevtapi` event log viewer with one-click Event ID 1123 allow, and profile snapshot diffing.
+- **7-point diagnostics and CLI**: Read-only check and opt-in repair (never deletes Quarantine files), plus built-in CLI flags (`--status`, `--disable-defender`, `--enable-defender`, etc.) in the same executable.
 
-## Download & Verification
+## Download and verify
 
-Download the latest release and view release notes on [GitHub Releases](https://github.com/robert820/defender-shield-studio/releases/latest).
+Get the latest version and release notes from [GitHub Releases](https://github.com/robert820/defender-shield-studio/releases/latest).
 
 | File | Size | VirusTotal |
 | --- | --- | --- |
-| `DefenderShieldStudio-v1.0.0.exe` | `15.34 MB` | [67/69 passed](https://www.virustotal.com/gui/file/87ff9c245739c058e29498cfe2d8fd2d7cca9f60461d7e484e5dcf6a5390eaf9) |
+| [DefenderShieldStudio-v1.0.0.exe](https://github.com/robert820/defender-shield-studio/releases/latest) | `15.34 MB` (`16,089,600 bytes`) | [67/69](https://www.virustotal.com/gui/file/87ff9c245739c058e29498cfe2d8fd2d7cca9f60461d7e484e5dcf6a5390eaf9) |
 
-<details><summary><strong>SHA-256 Hash & Verification Command</strong></summary>
+`DefenderShieldStudio-v1.0.0.exe` is a single portable 64-bit executable.
+
+<details><summary><strong>SHA-256 and verification command</strong></summary>
 
 `87ff9c245739c058e29498cfe2d8fd2d7cca9f60461d7e484e5dcf6a5390eaf9`
 
@@ -53,27 +55,58 @@ Download the latest release and view release notes on [GitHub Releases](https://
 certutil -hashfile DefenderShieldStudio-v1.0.0.exe SHA256
 ```
 
+[VirusTotal](https://www.virustotal.com/gui/file/87ff9c245739c058e29498cfe2d8fd2d7cca9f60461d7e484e5dcf6a5390eaf9)
+
 </details>
 
-> This binary is not signed with a commercial EV certificate. Major engines including Microsoft and BitDefender report zero detections; a couple of smaller heuristic engines may flag unsigned binaries. Verify the SHA-256 hash above before running.
+> The executable has no commercial EV code-signing certificate. VirusTotal scan (2026-12-29): 67/69 clean (Microsoft and BitDefender undetected; two minor heuristic engines flagged unsigned bytes). Please verify the SHA-256 hash after downloading.
 
-## System Requirements
+## Quick start
 
-| OS | Status | Notes |
+1. Download `DefenderShieldStudio-v1.0.0.exe`, verify the SHA-256 hash, and run it as Administrator.
+2. Check real-time protection, tamper protection, and third-party AV status on Overview; consider clicking "Exclude this app" first.
+3. Adjust false-positive, gaming, quarantine rescue, exclusion, advanced rule, or repair options as needed. Restart when prompted for policy or HVCI changes.
+
+## System requirements
+
+| Operating system | Test status | Notes |
 | --- | --- | --- |
-| Windows 11 (64-bit) | Full support | Verified on Build 28000; includes SAC build hints and `MDCoreSvc` checks |
-| Windows 10 (1809+, 64-bit) | Full support | Verified on Build 19044 LTSC; marks SAC as not applicable when absent |
+| Windows 11 (64-bit) | Passed in a virtual machine | Build `28000.3501`; includes SAC build hints and `MDCoreSvc` checks |
+| Windows 10 (1809+, 64-bit) | Passed in a virtual machine | Build `19044.7846` LTSC; marks SAC as not applicable when absent |
 | Windows 8.1 / 8 / 7 / 32-bit | Not supported | 64-bit only; requires modern Defender WMI and components |
 
-## Support & Links
+## FAQ
 
-- DEI 3C Official Blog: [blog.dei3c.com](https://blog.dei3c.com/)
-- Downloads & Changelog: [GitHub Releases](https://github.com/robert820/defender-shield-studio/releases/latest)
-- Issues & Feedback: [GitHub Issues](https://github.com/robert820/defender-shield-studio/issues)
+<details>
+<summary>Windows SmartScreen says it protected your PC. What now?</summary>
 
-## License & Third-Party Notices
+Confirm the SHA-256 matches the value above, then choose "**More info**" and "**Run anyway**".
 
-- License: [LICENSE](../../LICENSE)
-- Third-Party Notices: [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)
+</details>
+
+<details>
+<summary>Why is the Disable button locked?</summary>
+
+The button is locked whenever Windows Tamper Protection is enabled or a third-party antivirus is active. Open Tamper Protection settings and disable it manually first if needed.
+
+</details>
+
+<details>
+<summary>What does the app use the network for?</summary>
+
+Only to check GitHub for new versions (automatic checks can be turned off in Settings). Backups and settings stay local.
+
+</details>
+
+## Support
+
+- DEI 3C blog: [blog.dei3c.com](https://blog.dei3c.com/)
+- Downloads and release notes: [GitHub Releases](https://github.com/robert820/defender-shield-studio/releases/latest)
+- Bug reports and suggestions: [GitHub Issues](https://github.com/robert820/defender-shield-studio/issues)
+
+## License and third-party notices
+
+- [LICENSE](../../LICENSE)
+- [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)
 
 <a href="https://slint.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/slint-ui/slint/master/logo/MadeWithSlint-logo-dark.svg"><img src="https://raw.githubusercontent.com/slint-ui/slint/master/logo/MadeWithSlint-logo-light.svg" alt="Made with Slint" width="140"></picture></a>
