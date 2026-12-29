@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://blog.dei3c.com/2026/12/defender-shield-studio.html" target="_blank" rel="noopener noreferrer">
+<a href="https://blog.dei3c.com/2026/12/defender-v100.html" target="_blank" rel="noopener noreferrer">
   <img src="https://github.com/user-attachments/assets/2830eb70-512c-4ddb-87ec-5213a6e465b1" alt="得翼科技 | Windows Defender 全能管理工具 (DefenderShield Studio)" width="300" />
 </a>
 
@@ -100,7 +100,7 @@ certutil -hashfile DefenderShieldStudio-v1.0.0.exe SHA256
 
 ## 支持与官方页面
 
-- 得翼科技 DEI 3C 官方博客：[blog.dei3c.com](https://blog.dei3c.com/2026/12/defender-shield-studio.html)
+- 得翼科技 DEI 3C 官方博客：[blog.dei3c.com](https://blog.dei3c.com/2026/12/defender-v100.html)
 - 下载与更新记录：[GitHub Releases](https://github.com/robert820/defender-shield-studio/releases/latest)
 - 问题反馈与建议：[GitHub Issues](https://github.com/robert820/defender-shield-studio/issues)
 
