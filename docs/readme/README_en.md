@@ -37,34 +37,49 @@
 - **Advanced protection and event logs**: Four preset levels, 19 searchable and filterable ASR rules, cloud and Controlled Folder Access (including BDMO), native `wevtapi` event log viewer with one-click Event ID 1123 allow, and profile snapshot diffing.
 - **7-point diagnostics and CLI**: Read-only check and opt-in repair (never deletes Quarantine files), plus built-in CLI flags (`--status`, `--disable-defender`, `--enable-defender`, etc.) in the same executable.
 
+## What's new in v1.0.1 (2026-12-31)
+
+- **Deeper Windows Security check and repair** using native WinRT and WMIv2 (no PowerShell).
+- **Core integrity gate**: verifies `MsMpEng.exe`, the latest Platform, `WdFilter.sys` and the `WinDefend`/`WdFilter` service definitions; on stripped-down or damaged systems it blocks ineffective repairs and points to an in-place repair from an official ISO.
+- **Precise policy rule table** for "Your IT administrator has limited access": existing exclusions and ASR rules are kept, and the local `Registry.pol` is backed up reversibly.
+- **Security app reset**: two-stage native WinRT reset of `SecHealthUI`, plus entries to system recovery and optional features.
+- **Third-party antivirus detection**: signed executables distinguish an active product (protected) from leftover registrations (removed through native WMI after confirmation).
+- **Real management detection** for AD, Entra ID and MDM, ignoring the built-in Windows 11 false lock, with a cross-account UAC warning.
+- **Backups and reports**: automatic `.reg` and `manifest.json` backups before changes, "restore last backup", and a diagnostic report that masks computer, account, domain and MDM UPN.
+- **Automatic read-only check** when opening the repair page, with no false green state, on-demand advanced options and no clipping at default or minimum window size.
+- **Smoother page switching** through page caching and asynchronous quarantine loading.
+- **Quarantine times are shown in your local time zone.**
+- **Interface fixes**: confirmation dialogs close immediately, cleaner DISM/SFC progress, tiered restart summary, menu reordered by frequency of use, and a false-positive card on the exclusions page.
+- **Updates and size**: shared GitHub Release update checker; the executable shrank from `15.34 MB` to `11.33 MB`.
+
 ## Download and verify
 
 Get the latest version and release notes from [GitHub Releases](https://github.com/robert820/defender-shield-studio/releases/latest).
 
 | File | Size | VirusTotal |
 | --- | --- | --- |
-| [DefenderShieldStudio-v1.0.0.exe](https://github.com/robert820/defender-shield-studio/releases/latest) | `15.34 MB` (`16,089,600 bytes`) | [67/69](https://www.virustotal.com/gui/file/87ff9c245739c058e29498cfe2d8fd2d7cca9f60461d7e484e5dcf6a5390eaf9) |
+| [DefenderShieldStudio-v1.0.1.exe](https://github.com/robert820/defender-shield-studio/releases/latest) | `11.33 MB` (`11,877,376 bytes`) | [68/70](https://www.virustotal.com/gui/file/701d4eb4089935e70250caa6672f201aa40cadf708e0541d83786bcf89d270d7) |
 
-`DefenderShieldStudio-v1.0.0.exe` is a single portable 64-bit executable.
+`DefenderShieldStudio-v1.0.1.exe` is a single portable 64-bit executable.
 
 <details><summary><strong>SHA-256 and verification command</strong></summary>
 
-`87ff9c245739c058e29498cfe2d8fd2d7cca9f60461d7e484e5dcf6a5390eaf9`
+`701d4eb4089935e70250caa6672f201aa40cadf708e0541d83786bcf89d270d7`
 
 ```powershell
-certutil -hashfile DefenderShieldStudio-v1.0.0.exe SHA256
+certutil -hashfile DefenderShieldStudio-v1.0.1.exe SHA256
 ```
 
-[VirusTotal](https://www.virustotal.com/gui/file/87ff9c245739c058e29498cfe2d8fd2d7cca9f60461d7e484e5dcf6a5390eaf9)
+[VirusTotal](https://www.virustotal.com/gui/file/701d4eb4089935e70250caa6672f201aa40cadf708e0541d83786bcf89d270d7)
 
 </details>
 
-> The executable has no commercial EV code-signing certificate. VirusTotal scan (2026-12-29): 67/69 clean (Microsoft and BitDefender undetected; two minor heuristic engines flagged unsigned bytes). Please verify the SHA-256 hash after downloading.
+> The executable has no commercial EV code-signing certificate. VirusTotal scan (2026-12-31): 68/70 clean (Microsoft and BitDefender undetected; two heuristic engines flagged it). Please verify the SHA-256 hash after downloading.
 
 ## Quick start
 
-1. Download `DefenderShieldStudio-v1.0.0.exe`, verify the SHA-256 hash, and run it as Administrator.
-2. Check real-time protection, tamper protection, and third-party AV status on Overview; consider clicking "Exclude this app" first.
+1. Download `DefenderShieldStudio-v1.0.1.exe`, verify the SHA-256 hash, and run it as Administrator.
+2. Check real-time protection, tamper protection, and third-party AV status on Overview; consider excluding this app first from the top of the Exclusions page.
 3. Adjust false-positive, gaming, quarantine rescue, exclusion, advanced rule, or repair options as needed. Restart when prompted for policy or HVCI changes.
 
 ## System requirements

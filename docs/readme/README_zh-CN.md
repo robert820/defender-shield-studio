@@ -37,34 +37,49 @@
 - **进阶防护与日志**：涵盖四组防护等级、19 条 ASR 规则即时搜索与分类筛选、云端与受控文件夹访问（含 BDMO）、原生 `wevtapi` 拦截记录（Event ID 1123 一键放行）与配置快照差异比对。
 - **七大故障体检修复与 CLI**：先只读体检再勾选修复（锁定不删隔离文件）；同一可执行文件内置 `--status`、`--disable-defender`、`--enable-defender` 等命令行参数。
 
+## v1.0.1 更新记录（2026-12-31）
+
+- **安全中心深度体检与安全修复**：改用原生 WinRT／WMIv2（不调用 PowerShell）。
+- **核心完整性守门**：核验 `MsMpEng.exe`、Platform 最新版、`WdFilter.sys` 与 `WinDefend`／`WdFilter` 服务定义；精简版或核心缺失时拦截无效修复，引导以原版 ISO 原地修复。
+- **精准策略规则表**：修复“IT 管理员已限制访问”时保留既有排除列表与 ASR 规则，本机 `Registry.pol` 可逆备份。
+- **安全中心重置**：原生 WinRT 两段式重置 `SecHealthUI`，并提供系统还原与可选功能入口。
+- **第三方杀毒识别**：以签名可执行文件区分有效杀毒（锁定保护）与幽灵残留（确认后以原生 WMI 清理）。
+- **真实纳管识别**：识别 AD／Entra ID／MDM，排除 Windows 11 内置假锁定，并提示跨账号 UAC 提权。
+- **备份与报告**：变更前自动建立 `.reg` 与 `manifest.json` 备份，新增“还原上次备份”与“导出诊断报告”（自动遮蔽计算机名、账号、域名与 MDM UPN）。
+- **进页自动后台体检**：只读检查、不显示假绿灯，进阶选项按需展开，默认与最小窗口一屏零裁切。
+- **切页更顺**：分页缓存与异步隔离区加载。
+- **隔离时间改为本机时区**显示。
+- **界面整理**：确认弹窗即时关闭、清理 DISM／SFC 进度显示、修复后分级重启摘要、菜单按使用频率重排、排除列表顶部新增防误杀卡片。
+- **更新与体积**：改用共用 GitHub Release 更新检查器，单文件由 `15.34 MB` 缩减为 `11.33 MB`。
+
 ## 下载与验证
 
 前往 [GitHub Releases](https://github.com/robert820/defender-shield-studio/releases/latest) 下载最新版本并查看更新记录。
 
 | 文件 | 大小 | VirusTotal |
 | --- | --- | --- |
-| [DefenderShieldStudio-v1.0.0.exe](https://github.com/robert820/defender-shield-studio/releases/latest) | `15.34 MB`（`16,089,600 bytes`） | [67/69](https://www.virustotal.com/gui/file/87ff9c245739c058e29498cfe2d8fd2d7cca9f60461d7e484e5dcf6a5390eaf9) |
+| [DefenderShieldStudio-v1.0.1.exe](https://github.com/robert820/defender-shield-studio/releases/latest) | `11.33 MB`（`11,877,376 bytes`） | [68/70](https://www.virustotal.com/gui/file/701d4eb4089935e70250caa6672f201aa40cadf708e0541d83786bcf89d270d7) |
 
-`DefenderShieldStudio-v1.0.0.exe` 为 64 位单一可执行文件，免安装。
+`DefenderShieldStudio-v1.0.1.exe` 为 64 位单一可执行文件，免安装。
 
 <details><summary><strong>SHA-256 哈希值与验证命令</strong></summary>
 
-`87ff9c245739c058e29498cfe2d8fd2d7cca9f60461d7e484e5dcf6a5390eaf9`
+`701d4eb4089935e70250caa6672f201aa40cadf708e0541d83786bcf89d270d7`
 
 ```powershell
-certutil -hashfile DefenderShieldStudio-v1.0.0.exe SHA256
+certutil -hashfile DefenderShieldStudio-v1.0.1.exe SHA256
 ```
 
-[VirusTotal](https://www.virustotal.com/gui/file/87ff9c245739c058e29498cfe2d8fd2d7cca9f60461d7e484e5dcf6a5390eaf9)
+[VirusTotal](https://www.virustotal.com/gui/file/701d4eb4089935e70250caa6672f201aa40cadf708e0541d83786bcf89d270d7)
 
 </details>
 
-> 本可执行文件未购买商业 EV 代码签名，2026-12-29 VirusTotal 扫描为 67/69 通过（Microsoft 与 BitDefender 等一线引擎均为未检出，仅 2 家冷门启发式引擎误判）；建议下载后比对 SHA-256 哈希值。
+> 本可执行文件未购买商业 EV 代码签名，2026-12-31 VirusTotal 扫描为 68/70 通过（Microsoft 与 BitDefender 未检出，仅 2 家启发式引擎标记）；建议下载后比对 SHA-256 哈希值。
 
 ## 快速上手
 
-1. 下载 `DefenderShieldStudio-v1.0.0.exe` 并核对 SHA-256 哈希值，以系统管理员身份双击运行。
-2. 在左侧“总览与开关”确认实时保护、篡改防护与其他杀毒状态；建议先点左侧“将本工具加入排除”。
+1. 下载 `DefenderShieldStudio-v1.0.1.exe` 并核对 SHA-256 哈希值，以系统管理员身份双击运行。
+2. 在左侧“总览与开关”确认实时保护、篡改防护与其他杀毒状态；建议先到“排除列表”顶部将本工具加入排除。
 3. 按需切换至防误杀、游戏性能、救回隔离文件、排除列表、进阶防护与日志或一键体检修复；涉及策略或内核隔离的变更请按提示重启。
 
 ## 系统要求
